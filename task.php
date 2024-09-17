@@ -113,4 +113,3 @@ fclose($outputFile_1);
 fclose($outputFile_2);
 fclose($outputFile_3);
 fclose($outputTxtFile);
-
