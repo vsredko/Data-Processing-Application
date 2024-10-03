@@ -1,5 +1,59 @@
 <?php
 
+function getCorrectedValue(string $value): string
+{
+    if (strpos($value, "ar") === 0) {
+        return ucfirst(str_replace("ar", "a", $value));
+    }
+
+    return str_replace("ar", "a", $value);
+}
+
+function getCorrectedRow(array $row): array
+{
+    $correctedRow = [];
+    $num = count($row);
+    for ($i=0; $i < $num; $i++) {
+        if (is_string($row[$i])) {
+            $correctedRow[] = getCorrectedValue($row[$i]);
+        }
+    }
+
+    return $correctedRow;
+}
+
+function writeArrayToCsv($csvFile, array $array): void
+{
+    foreach ($array as $line) {
+        fputcsv($csvFile, $line);
+    }
+}
+
+function writeInfoToTxtFile($txtFile, string $name, array $array, int $headlines = 1): void
+{
+    $text = "\n" . "Имя файла: " . basename($name) . "\n" . "Количество строк: " . (count($array) + $headlines). "\n";
+    fwrite($txtFile, $text);
+}
+
+function writeArraySliceToFiles(array $array, int $length): void
+{
+    global $headers, $outputTxtFile;
+
+    $countFiles = ceil(count($array)/$length);
+    for ($c = 1; $c <= $countFiles; $c++) {
+        $outputFileName = "output/output_data_4.$c.csv";
+        $outputFile = fopen($outputFileName, 'w');
+
+        $offset = ($c - 1) * $length;
+        $chunk = array_slice($array, $offset, $length);
+
+        fputcsv($outputFile, $headers);
+        writeArrayToCsv($outputFile, $chunk);
+        writeInfoToTxtFile($outputTxtFile, $outputFileName, $chunk);
+
+        fclose($outputFile);
+    }
+}
 
 $inputFileName = "input_data_1.csv";
 if (!file_exists($inputFileName)) {
@@ -21,57 +75,33 @@ $outputFile2 = fopen($outputFileName2, 'w');
 $outputFile3 = fopen($outputFileName3, 'w');
 $outputTxtFile = fopen($nameTxt, 'w');
 
+const ID_FILTER = 7;
+const HEIGHT_FILTER = 190;
+const SLICE_LENGTH = 1000;
 $arrayFromCsv = [];
 $selectedById = [];
 $selectedByHeight = [];
 $correctedData = [];
-$idFilter = 7;
-$heightFilter = 190;
 $row = 0;
 $headers = fgetcsv($inputFile, 1000);
 rewind($inputFile);
 while (($data = fgetcsv($inputFile, 1000)) !== false) {
     $arrayFromCsv[] = $data;
-    if (is_numeric($data[0]) && $data[0] % $idFilter === 0) {
+    if (is_numeric($data[0]) && $data[0] % ID_FILTER === 0) {
          $selectedById[] = $data;
     }
 
-    if (is_numeric($data[5]) && $data[5] > $heightFilter) {
+    if (is_numeric($data[5]) && $data[5] > HEIGHT_FILTER) {
         $selectedByHeight[] = $data;
     }
 
-    $num = count($data);
-    $correctedRow = [];
-    for ($i=0; $i < $num; $i++) {
-        if (is_string($data[$i])) {
-            if ((strpos($data[$i], "ar")) === 0) {
-                $correctedRow[] = ucfirst(str_replace("ar", "a", $data[$i]));
-            } else {
-                $correctedRow[] = str_replace("ar", "a", $data[$i]);
-            }
-        }
-    }
-
-    $correctedData[] = $correctedRow;
+    $correctedData[] = getCorrectedRow($data);
     $row++;
 }
 
 unset($arrayFromCsv[0]);
 $weight = array_column($arrayFromCsv, 4);
 array_multisort($weight, SORT_DESC, $arrayFromCsv);
-
-function writeInfoToTxtFile($txtFile, $name, $array, $headlines = 1)
-{
-    $text = "\n" . "Имя файла: " . basename($name) . "\n" . "Количество строк: " . (count($array) + $headlines). "\n";
-    fwrite($txtFile, $text);
-}
-
-function writeArrayToCsv($file, $array)
-{
-    foreach ($array as $line) {
-        fputcsv($file, $line);
-    }
-}
 
 fputcsv($outputFile1, $headers);
 fputcsv($outputFile2, $headers);
@@ -82,22 +112,7 @@ fwrite($outputTxtFile, "В исходном файле $row строк.\n" );
 writeInfoToTxtFile($outputTxtFile, $outputFileName1, $selectedById);
 writeInfoToTxtFile($outputTxtFile, $outputFileName2, $selectedByHeight);
 writeInfoToTxtFile($outputTxtFile, $outputFileName3, $correctedData, 0);
-
-$length = 1000;
-$countFiles = ceil(count($arrayFromCsv)/$length);
-for ($c = 1; $c <= $countFiles; $c++) {
-    $outputFileName4 = "output/output_data_4.$c.csv";
-    $outputFile4 = fopen($outputFileName4, 'w');
-
-    $offset = ($c - 1) * $length;
-    $chunk = array_slice($arrayFromCsv, $offset, $length);
-
-    fputcsv($outputFile4, $headers);
-    writeArrayToCsv($outputFile4, $chunk);
-    writeInfoToTxtFile($outputTxtFile, $outputFileName4, $chunk);
-
-    fclose($outputFile4);
-}
+writeArraySliceToFiles($arrayFromCsv, SLICE_LENGTH);
 
 fclose($inputFile);
 fclose($outputFile1);
