@@ -1,59 +1,19 @@
 <?php
 
-function getCorrectedValue(string $value): string
-{
-    if (strpos($value, "ar") === 0) {
-        return ucfirst(str_replace("ar", "a", $value));
-    }
 
-    return str_replace("ar", "a", $value);
-}
+namespace main;
 
-function getCorrectedRow(array $row): array
-{
-    $correctedRow = [];
-    $num = count($row);
-    for ($i=0; $i < $num; $i++) {
-        if (is_string($row[$i])) {
-            $correctedRow[] = getCorrectedValue($row[$i]);
-        }
-    }
+require_once (__DIR__ . '/constants.php');
+require_once (__DIR__ . '/functions.php');
 
-    return $correctedRow;
-}
+use const constants\ID_FILTER;
+use const constants\HEIGHT_FILTER;
+use const constants\SLICE_LENGTH;
 
-function writeArrayToCsv($csvFile, array $array): void
-{
-    foreach ($array as $line) {
-        fputcsv($csvFile, $line);
-    }
-}
-
-function writeInfoToTxtFile($txtFile, string $name, array $array, int $headlines = 1): void
-{
-    $text = "\n" . "Имя файла: " . basename($name) . "\n" . "Количество строк: " . (count($array) + $headlines). "\n";
-    fwrite($txtFile, $text);
-}
-
-function writeArraySliceToFiles(array $array, int $length): void
-{
-    global $headers, $outputTxtFile;
-
-    $countFiles = ceil(count($array)/$length);
-    for ($c = 1; $c <= $countFiles; $c++) {
-        $outputFileName = "output/output_data_4.$c.csv";
-        $outputFile = fopen($outputFileName, 'w');
-
-        $offset = ($c - 1) * $length;
-        $chunk = array_slice($array, $offset, $length);
-
-        fputcsv($outputFile, $headers);
-        writeArrayToCsv($outputFile, $chunk);
-        writeInfoToTxtFile($outputTxtFile, $outputFileName, $chunk);
-
-        fclose($outputFile);
-    }
-}
+use function functions\getCorrectedRow;
+use function functions\writeArrayToCsv;
+use function functions\writeInfoToTxtFile;
+use function functions\writeArraySliceToFiles;
 
 $inputFileName = "input_data_1.csv";
 if (!file_exists($inputFileName)) {
@@ -61,7 +21,7 @@ if (!file_exists($inputFileName)) {
 }
 
 if (!is_dir('output')){
-   mkdir('output');
+    mkdir('output');
 }
 
 $outputFileName1 = 'output/output_data_1.csv';
@@ -75,9 +35,7 @@ $outputFile2 = fopen($outputFileName2, 'w');
 $outputFile3 = fopen($outputFileName3, 'w');
 $outputTxtFile = fopen($nameTxt, 'w');
 
-const ID_FILTER = 7;
-const HEIGHT_FILTER = 190;
-const SLICE_LENGTH = 1000;
+
 $arrayFromCsv = [];
 $selectedById = [];
 $selectedByHeight = [];
@@ -88,7 +46,7 @@ rewind($inputFile);
 while (($data = fgetcsv($inputFile, 1000)) !== false) {
     $arrayFromCsv[] = $data;
     if (is_numeric($data[0]) && $data[0] % ID_FILTER === 0) {
-         $selectedById[] = $data;
+        $selectedById[] = $data;
     }
 
     if (is_numeric($data[5]) && $data[5] > HEIGHT_FILTER) {
