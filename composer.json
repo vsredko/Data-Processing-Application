@@ -1,0 +1,17 @@
+{
+    "name": "user/untitled",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "User\\Untitled\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Владимир Редько",
+            "email": "vova.redko007@gmail.com"
+        }
+    ],
+    "require": {}
+}
