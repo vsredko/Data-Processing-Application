@@ -4,13 +4,11 @@ namespace Untitled\App\DataProcessor;
 
 class DataProcessor
 {
-    private $reader;
     private $data;
 
-    public function __construct(Reader $reader)
+    public function __construct(array $data)
     {
-        $this->reader = $reader;
-        $this->data = $this->reader->readCsv();
+        $this->data = $data;
     }
 
     public function getSelectedById(): array
