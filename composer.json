@@ -4,8 +4,11 @@
     "license": "proprietary",
     "autoload": {
         "psr-4": {
-            "User\\Untitled\\": "src/"
-        }
+            "Untitled\\App\\": "App/"
+        },
+        "files": [
+            "constants.php"
+        ]
     },
     "authors": [
         {
