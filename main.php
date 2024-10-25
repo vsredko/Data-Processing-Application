@@ -3,9 +3,9 @@
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Untitled\App\Reader\Reader;
-use Untitled\App\DataProcessor\DataProcessor;
-use Untitled\App\Writer\Writer;
+use App\Reader\Reader;
+use App\DataProcessor\DataProcessor;
+use App\Writer\Writer;
 
 $inputFileName = "input_data_1.csv";
 $reader = new Reader($inputFileName);

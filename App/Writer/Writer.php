@@ -1,6 +1,6 @@
 <?php
 
-namespace Untitled\App\Writer;
+namespace App\Writer;
 
 class Writer
 {

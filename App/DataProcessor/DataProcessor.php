@@ -1,6 +1,6 @@
 <?php
 
-namespace Untitled\App\DataProcessor;
+namespace App\DataProcessor;
 
 class DataProcessor
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Untitled\App\Reader;
+namespace App\Reader;
 
 class Reader
 {
