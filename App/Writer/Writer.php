@@ -4,19 +4,14 @@ namespace App\Writer;
 
 class Writer
 {
+    const SLICE_LENGTH = 1000;
+
     private $directory;
 
     public function __construct(string $directory)
     {
         $this->directory = trim($directory);
-        self::createDirectory();
-    }
-
-    protected function createDirectory()
-    {
-        if (!is_dir($this->directory)){
-            mkdir($this->directory);
-        }
+        $this->createDirectory();
     }
 
     public function writeArrayToCsv(string $csvFileName, array $array, array $headersRow = null): void
@@ -58,8 +53,8 @@ class Writer
 
     public function writeArrayAndInfoToFiles(string $csvFileName, string $txtFileName, array $array,  array $headersRow = null): void
     {
-        self::writeArrayToCsv($csvFileName, $array, $headersRow);
-        self::writeInfoToTxtFile($txtFileName, $csvFileName, $array);
+        $this->writeArrayToCsv($csvFileName, $array, $headersRow);
+        $this->writeInfoToTxtFile($txtFileName, $csvFileName, $array);
     }
 
     public function writeArraySliceAndInfoToFiles(string $csvFileName, string $txtFileName, array $array, int $length): void
@@ -75,8 +70,15 @@ class Writer
             $offset = ($c - 1) * $length;
             $chunk = array_slice($array, $offset, $length);
 
-            self::writeArrayToCsv($name, $chunk, $headers);
-            self::writeInfoToTxtFile($txtFileName, $name, $chunk, 1);
+            $this->writeArrayToCsv($name, $chunk, $headers);
+            $this->writeInfoToTxtFile($txtFileName, $name, $chunk, 1);
+        }
+    }
+
+    protected function createDirectory(): void
+    {
+        if (!is_dir($this->directory)){
+            mkdir($this->directory);
         }
     }
 }

@@ -15,9 +15,9 @@ $processor = new DataProcessor($data);
 $selectedById = $processor->getSelectedById();
 $selectedByHeight = $processor->getSelectedByHeight();
 $correctArray = $processor->getCorrectedArray('ar', 'a');
-$sortedArrayByWeight = $processor->getSortedArrayByColumn(4, SORT_DESC);
+$sortedArrayByWeight = $processor->getSortedArrayByColumn($processor::COLUMN_WITH_WEIGHT, SORT_DESC);
 
-$nameDirectory = "Output";
+$nameDirectory = 'Output';
 $outputCsvFileName1 = 'output_data_1.csv';
 $outputCsvFileName2 = 'output_data_2.csv';
 $outputCsvFileName3 = 'output_data_3.csv';
@@ -29,5 +29,4 @@ $writer->writeInfoAboutSourceFile($outputTxtFileName1, $data);
 $writer->writeArrayAndInfoToFiles($outputCsvFileName1, $outputTxtFileName1, $selectedById);
 $writer->writeArrayAndInfoToFiles($outputCsvFileName2, $outputTxtFileName1, $selectedByHeight);
 $writer->writeArrayAndInfoToFiles($outputCsvFileName3, $outputTxtFileName1, $correctArray);
-$writer->writeArraySliceAndInfoToFiles($outputCsvFileName4, $outputTxtFileName1, $sortedArrayByWeight, SLICE_LENGTH);
-
+$writer->writeArraySliceAndInfoToFiles($outputCsvFileName4, $outputTxtFileName1, $sortedArrayByWeight, $writer::SLICE_LENGTH);

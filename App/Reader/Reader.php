@@ -2,6 +2,8 @@
 
 namespace App\Reader;
 
+use Error;
+
 class Reader
 {
     private $file;
@@ -9,14 +11,7 @@ class Reader
     public function __construct(string $file)
     {
         $this->file = $file;
-        self::checkExistence();
-    }
-
-    protected function checkExistence()
-    {
-        if (!file_exists($this->file)) {
-            throw new Error('Файл не найден');
-        }
+        $this->checkExistence();
     }
 
     public function readCsv(): array
@@ -29,5 +24,12 @@ class Reader
 
         fclose($handle);
         return $data;
+    }
+
+    protected function checkExistence(): void
+    {
+        if (!file_exists($this->file)) {
+            throw new Error("Файл '$this->file' не найден");
+        }
     }
 }

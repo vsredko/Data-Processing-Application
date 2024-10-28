@@ -4,18 +4,28 @@ namespace App\DataProcessor;
 
 class DataProcessor
 {
+    const COLUMN_WITH_ID = 0;
+    const COLUMN_WITH_NAME = 1;
+    const COLUMN_WITH_SURNAME = 2;
+    const COLUMN_WITH_NATIONALITY = 3;
+    const COLUMN_WITH_WEIGHT = 4;
+    const COLUMN_WITH_HEIGHT = 5;
+    const ID_FILTER = 7;
+    const HEIGHT_FILTER = 190;
+
     private $data;
 
     public function __construct(array $data)
     {
         $this->data = $data;
+
     }
 
     public function getSelectedById(): array
     {
         $selectedById[] = $this->data[0];
         foreach ($this->data as $row) {
-            if (is_numeric($row[0]) && $row[0] % ID_FILTER === 0) {
+            if (is_numeric($row[DataProcessor::COLUMN_WITH_ID]) && $row[DataProcessor::COLUMN_WITH_ID] % DataProcessor::ID_FILTER === 0) {
                 $selectedById[] = $row;
             }
         }
@@ -27,7 +37,7 @@ class DataProcessor
     {
         $selectedByHeight[] = $this->data[0];
         foreach ($this->data as $row) {
-            if (is_numeric($row[5]) && $row[5] > HEIGHT_FILTER) {
+            if (is_numeric($row[DataProcessor::COLUMN_WITH_HEIGHT]) && $row[DataProcessor::COLUMN_WITH_HEIGHT] > DataProcessor::HEIGHT_FILTER) {
                 $selectedByHeight[] = $row;
             }
         }
@@ -38,6 +48,7 @@ class DataProcessor
     public function getSortedArrayByColumn(int $columnNumber, int $sortOrder = SORT_ASC): array
     {
         $weight = array_column($this->data, $columnNumber);
+
         array_multisort($weight, $sortOrder, $this->data);
         return $this->data;
     }
@@ -46,7 +57,7 @@ class DataProcessor
     {
         $correctedArray = [];
         foreach ($this->data as $row) {
-            $correctedArray[] = self::getCorrectedRow($row, $search, $replace);
+            $correctedArray[] = $this->getCorrectedRow($row, $search, $replace);
 
         }
 
@@ -56,9 +67,8 @@ class DataProcessor
     private function getCorrectedRow(array $row, string $search, string $replace): array
     {
         $correctedRow = [];
-        $num = count($row);
-        for ($i=0; $i < $num; $i++) {
-            $correctedRow[] = self::getCorrectedValue($row[$i], $search, $replace);
+        foreach($row as $rowItem) {
+            $correctedRow[] = $this->getCorrectedValue($rowItem, $search, $replace);
         }
 
         return $correctedRow;
@@ -73,4 +83,3 @@ class DataProcessor
         return str_replace($search, $replace, $value);
     }
 }
-
