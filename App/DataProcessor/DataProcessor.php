@@ -48,8 +48,8 @@ class DataProcessor
     public function getSortedArrayByColumn(int $columnNumber, int $sortOrder = SORT_ASC): array
     {
         $weight = array_column($this->data, $columnNumber);
-
         array_multisort($weight, $sortOrder, $this->data);
+        
         return $this->data;
     }
 
