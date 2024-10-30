@@ -2,11 +2,9 @@
 
 namespace App\Reader;
 
-use Exception;
-
 class Reader
 {
-    private $file;
+    private string $file;
 
     public function __construct(string $file)
     {
@@ -29,7 +27,7 @@ class Reader
     protected function checkExistence(): void
     {
         if (!file_exists($this->file)) {
-            throw new Exception("Файл '$this->file' не найден");
+            throw new \Exception("Файл '$this->file' не найден");
         }
     }
 }

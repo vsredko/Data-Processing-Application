@@ -15,7 +15,7 @@ $processor = new DataProcessor($data);
 $selectedById = $processor->getSelectedById();
 $selectedByHeight = $processor->getSelectedByHeight();
 $correctArray = $processor->getCorrectedArray('ar', 'a');
-$sortedArrayByWeight = $processor->getSortedArrayByColumn($processor::COLUMN_WITH_WEIGHT, SORT_DESC);
+$sortedArrayByWeight = $processor->getSortedArrayByColumn($processor::WEIGHT_COLUMN, SORT_DESC);
 
 $nameDirectory = 'Output';
 $outputCsvFileName1 = 'output_data_1.csv';

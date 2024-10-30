@@ -4,28 +4,28 @@ namespace App\DataProcessor;
 
 class DataProcessor
 {
-    const COLUMN_WITH_ID = 0;
-    const COLUMN_WITH_NAME = 1;
-    const COLUMN_WITH_SURNAME = 2;
-    const COLUMN_WITH_NATIONALITY = 3;
-    const COLUMN_WITH_WEIGHT = 4;
-    const COLUMN_WITH_HEIGHT = 5;
+    const ID_COLUMN = 0;
+    const NAME_COLUMN = 1;
+    const SURNAME_COLUMN = 2;
+    const NATIONALITY_COLUMN = 3;
+    const WEIGHT_COLUMN = 4;
+    const HEIGHT_COLUMN = 5;
+
     const ID_FILTER = 7;
     const HEIGHT_FILTER = 190;
 
-    private $data;
+    private array $data;
 
     public function __construct(array $data)
     {
         $this->data = $data;
-
     }
 
     public function getSelectedById(): array
     {
         $selectedById[] = $this->data[0];
         foreach ($this->data as $row) {
-            if (is_numeric($row[DataProcessor::COLUMN_WITH_ID]) && $row[DataProcessor::COLUMN_WITH_ID] % DataProcessor::ID_FILTER === 0) {
+            if($this->isIdValid($row)) {
                 $selectedById[] = $row;
             }
         }
@@ -37,7 +37,7 @@ class DataProcessor
     {
         $selectedByHeight[] = $this->data[0];
         foreach ($this->data as $row) {
-            if (is_numeric($row[DataProcessor::COLUMN_WITH_HEIGHT]) && $row[DataProcessor::COLUMN_WITH_HEIGHT] > DataProcessor::HEIGHT_FILTER) {
+            if ($this->isHeightValid($row)) {
                 $selectedByHeight[] = $row;
             }
         }
@@ -58,7 +58,6 @@ class DataProcessor
         $correctedArray = [];
         foreach ($this->data as $row) {
             $correctedArray[] = $this->getCorrectedRow($row, $search, $replace);
-
         }
 
         return $correctedArray;
@@ -81,5 +80,23 @@ class DataProcessor
         }
 
         return str_replace($search, $replace, $value);
+    }
+
+    private function isIdValid (array $value): bool
+    {
+        if (is_numeric($value[self::ID_COLUMN]) && $value[self::ID_COLUMN] % self::ID_FILTER === 0) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private function isHeightValid (array $value): bool
+    {
+        if (is_numeric($value[self::HEIGHT_COLUMN]) && $value[self::HEIGHT_COLUMN] > self::HEIGHT_FILTER) {
+            return true;
+        }
+
+        return false;
     }
 }
