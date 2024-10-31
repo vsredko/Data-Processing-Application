@@ -19,7 +19,7 @@ class Writer
         $path = $this->directory . '/' . trim($csvFileName);
         $csvFile = fopen($path, 'w');
 
-        if(!is_null($headersRow)){
+        if (!is_null($headersRow)){
             fputcsv($csvFile, $headersRow);
         }
 

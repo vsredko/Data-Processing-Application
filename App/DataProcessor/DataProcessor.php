@@ -25,7 +25,7 @@ class DataProcessor
     {
         $selectedById[] = $this->data[0];
         foreach ($this->data as $row) {
-            if($this->isIdValid($row)) {
+            if ($this->isIdValid($row)) {
                 $selectedById[] = $row;
             }
         }
@@ -66,7 +66,7 @@ class DataProcessor
     private function getCorrectedRow(array $row, string $search, string $replace): array
     {
         $correctedRow = [];
-        foreach($row as $rowItem) {
+        foreach ($row as $rowItem) {
             $correctedRow[] = $this->getCorrectedValue($rowItem, $search, $replace);
         }
 
@@ -82,7 +82,7 @@ class DataProcessor
         return str_replace($search, $replace, $value);
     }
 
-    private function isIdValid (array $value): bool
+    private function isIdValid(array $value): bool
     {
         if (is_numeric($value[self::ID_COLUMN]) && $value[self::ID_COLUMN] % self::ID_FILTER === 0) {
             return true;
@@ -91,7 +91,7 @@ class DataProcessor
         return false;
     }
 
-    private function isHeightValid (array $value): bool
+    private function isHeightValid(array $value): bool
     {
         if (is_numeric($value[self::HEIGHT_COLUMN]) && $value[self::HEIGHT_COLUMN] > self::HEIGHT_FILTER) {
             return true;
