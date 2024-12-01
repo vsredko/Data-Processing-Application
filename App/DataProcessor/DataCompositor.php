@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\DataProcessor\DataCompositor;
+namespace App\DataProcessor;
 
 use App\DataProcessor\DataProcessingInterface;
 

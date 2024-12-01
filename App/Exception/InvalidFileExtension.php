@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exception\InvalidFileExtension;
+namespace App\Exception;
 
 class InvalidFileExtension extends \Exception
 {

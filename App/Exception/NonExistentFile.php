@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exception\NonExistentFile;
+namespace App\Exception;
 
 class NonExistentFile extends \Exception
 {

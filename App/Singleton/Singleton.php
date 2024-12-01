@@ -25,7 +25,3 @@ class Singleton
         return self::$instances[$subclass];
     }
 }
-
-
-$path = __DIR__ . '/../vendor/autoload.php';;
-var_dump($path);

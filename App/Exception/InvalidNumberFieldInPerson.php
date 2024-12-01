@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exception\InvalidNumberFieldInPerson;
+namespace App\Exception;
 
 class InvalidNumberFieldInPerson extends \Exception
 {

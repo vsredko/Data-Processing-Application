@@ -1,6 +1,6 @@
 <?php
 
-namespace App\DataProcessor\Sorter;
+namespace App\DataProcessor;
 
 use App\Singleton\Singleton;
 use App\DataProcessor\DataProcessingInterface;

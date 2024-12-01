@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Writers\CsvWriter;
+namespace App\Writers;
 
 use App\Writers\WritingInterface;
 use App\Logger\Logger;

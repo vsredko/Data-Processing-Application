@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Readers\ReadingInterface;
+namespace App\Readers;
 
 interface ReadingInterface
 {

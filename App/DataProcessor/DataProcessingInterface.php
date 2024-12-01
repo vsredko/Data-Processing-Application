@@ -1,6 +1,6 @@
 <?php
 
-namespace App\DataProcessor\DataProcessingInterface;
+namespace App\DataProcessor;
 
 interface DataProcessingInterface
 {

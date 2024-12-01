@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Readers\CsvReader;
+namespace App\Readers;
 
 use App\Readers\ReadingInterface;
 use App\Logger\Logger;

@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Writers\WriteProcessor;
+namespace App\Writers;
 
 use App\Writers\WritingInterface;
 use App\Writers\CsvWriter;
@@ -29,9 +29,9 @@ class WriteProcessor
         'ArrayName' => 'sortedByWeight'
     ];
 
-    private Writing $writer;
+    private WritingInterface $writer;
 
-    public function __construct(Writing $writer)
+    public function __construct(WritingInterface $writer)
     {
         $this->writer = $writer;
 

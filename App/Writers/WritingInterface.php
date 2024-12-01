@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Writers\WritingInterface;
+namespace App\Writers;
 
 interface WritingInterface
 {
