@@ -1,6 +1,6 @@
 <?php
 
-namespace App\DataProcessor;
+namespace App\Logger;
 
 use App\Singleton\Singleton;
 
