@@ -2,8 +2,12 @@
 
 namespace App\Person;
 
+use App\Exception\InvalidNumberFieldInPerson;
+
 class Person
 {
+    const COUNT_FIELDS = 6;
+
     const ID_FIELD = 0;
     const NAME_FIELD = 1;
     const SURNAME_FIELD = 2;
@@ -11,12 +15,12 @@ class Person
     const WEIGHT_FIELD = 4;
     const HEIGHT_FIELD = 5;
 
-    private int $id;
+    private string $id;
     private string $name;
     private string $surname;
     private string $nationality;
-    private float $weight;
-    private float $height;
+    private string $weight;
+    private string $height;
 
     public function __construct(array $data)
     {
@@ -44,10 +48,9 @@ class Person
                 return $this->weight;
             case self::HEIGHT_FIELD:
                 return $this->height;
-            //default: throw new InvalidNumberFieldInPerson();
+            default: throw new InvalidNumberFieldInPerson();
         }
     }
-
 
     public function setField(int $numberField, string $value): void
     {
@@ -70,7 +73,7 @@ class Person
             case self::HEIGHT_FIELD:
                 $this->height = $value;
                 break;
-            //default: throw new InvalidNumberFieldInPerson();
+            default: throw new InvalidNumberFieldInPerson();
         }
     }
 }
