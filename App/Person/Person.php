@@ -6,8 +6,6 @@ use App\Exception\InvalidNumberFieldInPerson;
 
 class Person
 {
-    const COUNT_FIELDS = 6;
-
     const ID_FIELD = 0;
     const NAME_FIELD = 1;
     const SURNAME_FIELD = 2;
@@ -22,6 +20,15 @@ class Person
     private string $weight;
     private string $height;
 
+    private array $fieldAttributeMap = [
+        self::ID_FIELD => 'id',
+        self::NAME_FIELD => 'name',
+        self::SURNAME_FIELD => 'surname',
+        self::NATIONALITY_FIELD => 'nationality',
+        self::WEIGHT_FIELD => 'weight',
+        self::HEIGHT_FIELD => 'height'
+    ];
+
     public function __construct(array $data)
     {
         $this->id  = $data[self::ID_FIELD];
@@ -34,46 +41,39 @@ class Person
 
     public function getField(int $numberField): string
     {
-        switch($numberField)
-        {
-            case self::ID_FIELD:
-                return $this->id;
-            case self::NAME_FIELD:
-                return $this->name;
-            case self::SURNAME_FIELD:
-                return $this->surname;
-            case self::NATIONALITY_FIELD:
-                return $this->nationality;
-            case self::WEIGHT_FIELD:
-                return $this->weight;
-            case self::HEIGHT_FIELD:
-                return $this->height;
-            default: throw new InvalidNumberFieldInPerson();
+        $field = $this->fieldAttributeMap[$numberField] ?? null;
+        if (!$field) {
+            throw new InvalidNumberFieldInPerson();
         }
+
+        if (!isset($this->$field)) {
+            throw new InvalidNumberFieldInPerson();
+        }
+
+        return $this->$field;
     }
 
     public function setField(int $numberField, string $value): void
     {
-        switch($numberField) {
-            case self::ID_FIELD:
-                $this->id = $value;
-                break;
-            case self::NAME_FIELD:
-                $this->name = $value;
-                break;
-            case self::SURNAME_FIELD:
-                $this->surname = $value;
-                break;
-            case self::NATIONALITY_FIELD:
-                $this->nationality = $value;
-                break;
-            case self::WEIGHT_FIELD:
-                $this->weight = $value;
-                break;
-            case self::HEIGHT_FIELD:
-                $this->height = $value;
-                break;
-            default: throw new InvalidNumberFieldInPerson();
+        $field = $this->fieldAttributeMap[$numberField] ?? null;
+        if (!$field) {
+            throw new InvalidNumberFieldInPerson();
         }
+
+        if (!isset($this->$field)) {
+            throw new InvalidNumberFieldInPerson();
+        }
+
+        $this->$field = $value;
+    }
+
+    public function getCountFields(): int
+    {
+        return count($this->fieldAttributeMap);
+    }
+
+    public function getNameFields(): array
+    {
+        return $this->fieldAttributeMap;
     }
 }

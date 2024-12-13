@@ -11,19 +11,14 @@ class Replacer extends Singleton implements DataProcessingInterface
     const SEARCH = 'ar';
     const REPLACE = 'a';
 
-    public function processing(array $data): array
+    public function process(array $data): array
     {
         $this->correctArrayObjects($data ,Replacer::SEARCH, Replacer::REPLACE);
 
-        return ['correctedArray' => $data];
+        return ['corrected_array' => $data];
     }
-
-    public function isComposite(): bool
-    {
-        return false;
-    }
-
-    public function correctArrayObjects(array $data, string $search, string $replace): void
+    
+    private function correctArrayObjects(array $data, string $search, string $replace): void
     {
         foreach ($data as $object) {
             $this->correctObject($object, $search, $replace);
@@ -32,7 +27,8 @@ class Replacer extends Singleton implements DataProcessingInterface
 
     private function correctObject(Person $object, string $search, string $replace): void
     {
-        for ($i = 0; $i < Person::COUNT_FIELDS; $i++) {
+        $countFields = $object->getCountFields();
+        for ($i = 0; $i < $countFields; $i++) {
             $correctedValue = $this->getCorrectedValue($object->getField($i), $search, $replace);
             $object->setField($i, $correctedValue);
         }

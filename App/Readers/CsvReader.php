@@ -5,7 +5,7 @@ namespace App\Readers;
 
 use App\Readers\ReadingInterface;
 use App\Logger\Logger;
-use App\Exceptoin\NonExistentFile;
+use App\Exceptoin\NoSuchFile;
 use App\Exceptoin\InvalidFileExtension;
 
 class CsvReader implements ReadingInterface
@@ -42,7 +42,7 @@ class CsvReader implements ReadingInterface
     private function checkExistence(): void
     {
         if (!file_exists($this->file)) {
-            throw new NonExistentFile($this->file);
+            throw new NoSuchFile($this->file);
         }
     }
 

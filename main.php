@@ -7,7 +7,7 @@ use App\Readers\CsvReader;
 use App\Person\Person;
 use App\DataProcessor\Replacer;
 use App\DataProcessor\Sorter;
-use App\DataProcessor\DataCompositor;
+use App\DataProcessor\Composite;
 use App\Writers\CsvWriter;
 use App\Writers\WriteProcessor;
 
@@ -24,9 +24,9 @@ foreach ($data as $row) {
 
 $replacer = Replacer::getInstance();
 $sorter = Sorter::getInstance();
-$composite = new DataCompositor($replacer, $sorter);
+$composite = new Composite([$sorter, $replacer]);
 
-$processedData = $composite->processing($persons);
+$processedData = $composite->process($persons);
 
 $writer = new WriteProcessor(new CsvWriter()) ;
 $writer->writeOutputData($processedData);

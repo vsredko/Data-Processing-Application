@@ -14,12 +14,12 @@ class CsvWriter implements WritingInterface
 
         $csvFile = fopen($path, 'w');
 
-        $headers = $this->getHeaders($data[0]);
+        $headers = $data[0]->getNameFields();;
         fputcsv($csvFile, $headers);
 
         $countRow = 1;
         foreach ($data as $object) {
-            fputcsv($csvFile, (array)$object);
+            fputcsv($csvFile, $this->getArrayFromObject($object));
             $countRow++;
         }
 
@@ -28,17 +28,15 @@ class CsvWriter implements WritingInterface
         Logger::logAboutWrite(basename($path), $countRow);
     }
 
-    private function getHeaders(object $object): array
+    private function getArrayFromObject(object $object): array
     {
-        $fieldNames = array_keys((array)$object);
-        $className = get_class($object);
-
-        $headers = [];
-        foreach ($fieldNames as $item) {
-            $headers[] = trim(str_replace($className,'', $item));
+        $array = [];
+        $countFields = $object->getCountFields();
+        for ($i = 0; $i < $countFields; $i++) {
+            $array[] = $object->getField($i);
         }
 
-        return $headers;
+        return $array;
     }
 
     private function chekExtension($path): void

@@ -11,20 +11,15 @@ class Sorter extends Singleton implements DataProcessingInterface
     const ID_FILTER = 7;
     const HEIGHT_FILTER = 190;
 
-    public function processing(array $data): array
+    public function process(array $data): array
     {
         return [
-            'selectedById' => $this->getSelectedById($data),
-            'selectedByHeight' => $this->getSelectedByHeight($data),
-            'sortedByWeight' => $this->getSortedByWeight($data),
+            'selected_by_id' => $this->getSelectedById($data),
+            'selected_by_height' => $this->getSelectedByHeight($data),
+            'sorted_by_weight' => $this->getSortedByWeight($data),
         ];
     }
-
-    public function isComposite(): bool
-    {
-        return false;
-    }
-
+    
     private function getSelectedById(array $data): array
     {
         $selectedById = [];

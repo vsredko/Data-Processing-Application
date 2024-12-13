@@ -4,7 +4,5 @@ namespace App\DataProcessor;
 
 interface DataProcessingInterface
 {
-    public function processing(array $data): array;
-
-    public function isComposite(): bool;
+    public function process(array $data): array;
 }

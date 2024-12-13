@@ -12,21 +12,27 @@ class WriteProcessor
 
     const DIRECTORY = __DIR__ . '/../../Output';
 
-    const FILE_1 = [
-        'FileName' => 'Output_data_1.csv',
-        'ArrayName' => 'selectedById'
-    ];
-    const FILE_2 = [
-        'FileName' => 'Output_data_2.csv',
-        'ArrayName' => 'selectedByHeight'
-    ];
-    const FILE_3 = [
-        'FileName' => 'Output_data_3.csv',
-        'ArrayName' => 'correctedArray'
-    ];
-    const FILE_4 = [
-        'FileName' => 'Output_data_4.csv',
-        'ArrayName' => 'sortedByWeight'
+    const FILES = [
+        [
+            'file_name' => 'Output_data_1.csv',
+            'array_name' => 'selected_by_id',
+            'is_sliced' => false
+        ],
+        [
+            'file_name' => 'Output_data_2.csv',
+            'array_name' => 'selected_by_height',
+            'is_sliced' => false
+        ],
+        [
+            'file_name' => 'Output_data_3.csv',
+            'array_name' => 'corrected_array',
+            'is_sliced' => false
+        ],
+        [
+            'file_name' => 'Output_data_4.csv',
+            'array_name' => 'sorted_by_weight',
+            'is_sliced' => true
+        ]
     ];
 
     private WritingInterface $writer;
@@ -38,18 +44,19 @@ class WriteProcessor
         $this->createDirectory();
     }
 
-    public function writeOutputData($data): void
+    public function writeOutputData(array $data): void
     {
-        $path1 = self::DIRECTORY . '/' .self::FILE_1['FileName'];
-        $path2 = self::DIRECTORY . '/' .self::FILE_2['FileName'];
-        $path3 = self::DIRECTORY . '/' .self::FILE_3['FileName'];
-        $path4 = self::DIRECTORY . '/' .self::FILE_4['FileName'];
+        foreach (self::FILES as $file) {
+            $path = self::DIRECTORY . '/' . $file['file_name'];
 
-        $this->writer->write($path1, $data[self::FILE_1['ArrayName']]);
-        $this->writer->write($path2, $data[self::FILE_2['ArrayName']]);
-        $this->writer->write($path3, $data[self::FILE_3['ArrayName']]);
+            if (!$file['is_sliced']) {
+                $this->writer->write($path, $data[$file['array_name']]);
+            }
 
-        $this->writeArraySlicesToFiles($path4, $data[self::FILE_3['ArrayName']]);
+            if ($file['is_sliced']) {
+                $this->writeArraySlicesToFiles($path, $data[$file['array_name']]);
+            }
+        }
     }
 
     private function writeArraySlicesToFiles(string $path, array $array): void
