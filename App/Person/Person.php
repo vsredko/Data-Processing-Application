@@ -46,7 +46,7 @@ class Person
             throw new InvalidNumberFieldInPerson();
         }
 
-        if (!isset($this->$field)) {
+        if (($this->$field ?? null) === null) {
             throw new InvalidNumberFieldInPerson();
         }
 
@@ -60,7 +60,7 @@ class Person
             throw new InvalidNumberFieldInPerson();
         }
 
-        if (!isset($this->$field)) {
+        if (($this->$field ?? null) === null) {
             throw new InvalidNumberFieldInPerson();
         }
 

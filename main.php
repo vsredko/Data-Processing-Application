@@ -28,5 +28,5 @@ $composite = new Composite([$sorter, $replacer]);
 
 $processedData = $composite->process($persons);
 
-$writer = new WriteProcessor(new CsvWriter()) ;
+$writer = new WriteProcessor(new CsvWriter());
 $writer->writeOutputData($processedData);

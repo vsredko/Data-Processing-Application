@@ -11,11 +11,13 @@ class Replacer extends Singleton implements DataProcessingInterface
     const SEARCH = 'ar';
     const REPLACE = 'a';
 
+    const KEY_REPLACER_1 = 'corrected_array';
+
     public function process(array $data): array
     {
         $this->correctArrayObjects($data ,Replacer::SEARCH, Replacer::REPLACE);
 
-        return ['corrected_array' => $data];
+        return [self::KEY_REPLACER_1 => $data];
     }
     
     private function correctArrayObjects(array $data, string $search, string $replace): void

@@ -11,12 +11,16 @@ class Sorter extends Singleton implements DataProcessingInterface
     const ID_FILTER = 7;
     const HEIGHT_FILTER = 190;
 
+    const KEY_SORTER_1 = 'selected_by_id';
+    const KEY_SORTER_2 = 'selected_by_height';
+    const KEY_SORTER_3 = 'sorted_by_weight';
+
     public function process(array $data): array
     {
         return [
-            'selected_by_id' => $this->getSelectedById($data),
-            'selected_by_height' => $this->getSelectedByHeight($data),
-            'sorted_by_weight' => $this->getSortedByWeight($data),
+            self::KEY_SORTER_1 => $this->getSelectedById($data),
+            self::KEY_SORTER_2 => $this->getSelectedByHeight($data),
+            self::KEY_SORTER_3 => $this->getSortedByWeight($data),
         ];
     }
     

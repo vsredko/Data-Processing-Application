@@ -5,6 +5,8 @@ namespace App\Writers;
 
 use App\Writers\WritingInterface;
 use App\Writers\CsvWriter;
+use App\DataProcessor\Sorter;
+use App\DataProcessor\Replacer;
 
 class WriteProcessor
 {
@@ -15,22 +17,22 @@ class WriteProcessor
     const FILES = [
         [
             'file_name' => 'Output_data_1.csv',
-            'array_name' => 'selected_by_id',
+            'array_name' => Sorter::KEY_SORTER_1,
             'is_sliced' => false
         ],
         [
             'file_name' => 'Output_data_2.csv',
-            'array_name' => 'selected_by_height',
+            'array_name' => Sorter::KEY_SORTER_2,
             'is_sliced' => false
         ],
         [
             'file_name' => 'Output_data_3.csv',
-            'array_name' => 'corrected_array',
+            'array_name' => Replacer::KEY_REPLACER_1,
             'is_sliced' => false
         ],
         [
             'file_name' => 'Output_data_4.csv',
-            'array_name' => 'sorted_by_weight',
+            'array_name' => Sorter::KEY_SORTER_3,
             'is_sliced' => true
         ]
     ];
